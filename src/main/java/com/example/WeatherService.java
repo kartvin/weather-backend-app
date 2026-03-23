@@ -17,9 +17,6 @@ public class WeatherService {
     }
 
     public String getWeatherByZipcode(String zipcode) {
-        if (!featureToggle.isEnabled("feature1Enabled")) {
-            return "Weather feature1 is disabled";
-        }
         try {
             String apiKey = "64b93e1ce1a20ecad43bae020858fe1f";
             String urlString = "https://api.openweathermap.org/data/2.5/weather?zip=" + zipcode + ",us&appid=" + apiKey + "&units=imperial";

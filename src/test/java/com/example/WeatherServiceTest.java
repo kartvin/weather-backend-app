@@ -8,33 +8,19 @@ import org.junit.jupiter.api.Test;
 public class WeatherServiceTest {
 
     @Test
-    public void testGetWeatherByZipcode_featureEnabled() {
+    public void testGetWeatherByZipcode_returnsResult() {
         FeatureToggle toggle = mock(FeatureToggle.class);
-        when(toggle.isEnabled("feature1Enabled")).thenReturn(true);
         WeatherService weatherService = new WeatherService(toggle);
 
         String result = weatherService.getWeatherByZipcode("10001");
 
         assertNotNull(result);
-        assertNotEquals("Weather feature1 is disabled", result);
-    }
-
-    @Test
-    public void testGetWeatherByZipcode_featureDisabled() {
-        FeatureToggle toggle = mock(FeatureToggle.class);
-        when(toggle.isEnabled("feature1Enabled")).thenReturn(false);
-        WeatherService weatherService = new WeatherService(toggle);
-
-        String result = weatherService.getWeatherByZipcode("10001");
-
-        assertEquals("Weather feature1 is disabled", result);
     }
 
     @Test
     public void testFeatureToggle_isEnabled_readsYaml() {
         FeatureToggle toggle = new FeatureToggle();
 
-        assertTrue(toggle.isEnabled("feature1Enabled"));
         assertTrue(toggle.isEnabled("feature2Enabled"));
         assertTrue(toggle.isEnabled("feature3Enabled"));
     }
