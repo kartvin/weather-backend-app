@@ -15,11 +15,6 @@ public class FeatureToggleTest {
     }
 
     @Test
-    public void testFeature1Enabled() {
-        assertTrue(featureToggle.isEnabled("feature1Enabled"));
-    }
-
-    @Test
     public void testFeature2Enabled() {
         assertTrue(featureToggle.isEnabled("feature2Enabled"));
     }

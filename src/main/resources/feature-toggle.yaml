@@ -1,7 +1,3 @@
-feature1Enabled:
-  description: "Enable or disable the weather feature1"
-  enabled: true
-
 feature2Enabled:
   description: "Enable or disable the weather feature2"
   enabled: true
@@ -9,4 +5,3 @@ feature2Enabled:
 feature3Enabled:
   description: "Enable or disable the weather feature3"
   enabled: true
-
